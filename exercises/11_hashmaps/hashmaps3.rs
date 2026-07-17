@@ -28,6 +28,21 @@ fn build_scores_table(results: &str) -> HashMap<&str, TeamScores> {
         let team_2_score: u8 = split_iterator.next().unwrap().parse().unwrap();
 
         // TODO: Populate the scores table with the extracted details.
+        scores.insert(
+            team_1_name,
+            TeamScores {
+                goals_scored: team_1_score,
+                goals_conceded: team_2_score,
+            },
+        );
+        scores.insert(
+            team_2_name,
+            TeamScores {
+                goals_scored: team_2_score,
+                goals_conceded: team_1_score,
+            },
+        );
+        // scores.insert(team_2_name, team_2_score);
         // Keep in mind that goals scored by team 1 will be the number of goals
         // conceded by team 2. Similarly, goals scored by team 2 will be the
         // number of goals conceded by team 1.
@@ -54,9 +69,11 @@ England,Spain,1,0";
     fn build_scores() {
         let scores = build_scores_table(RESULTS);
 
-        assert!(["England", "France", "Germany", "Italy", "Poland", "Spain"]
-            .into_iter()
-            .all(|team_name| scores.contains_key(team_name)));
+        assert!(
+            ["England", "France", "Germany", "Italy", "Poland", "Spain"]
+                .into_iter()
+                .all(|team_name| scores.contains_key(team_name))
+        );
     }
 
     #[test]
